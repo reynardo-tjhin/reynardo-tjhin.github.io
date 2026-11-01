@@ -47,7 +47,7 @@ Part I ended with a graph stored in an adjacency list. This part walks it: the t
 
 ### Build the Graph
 
-* Before showing the traversal code, with [Part I](/blog/2026-10-24/graphs-basics-part-i/) knowledge, let's build the graph in adjacency list first.
+* Before showing the traversal code, with [Part I](/blog/2026/10/24/graphs-basics-part-i/) knowledge, let's build the graph in adjacency list first.
 * Below code will store each vertex as a string.
 
 ```py
