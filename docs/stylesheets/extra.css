@@ -453,3 +453,189 @@ body[data-md-color-scheme="slate"] .gt-mode[aria-pressed="true"] {
     animation: none;
   }
 }
+
+/*
+ * Static (no JS) graph figures used by the bipartite post. Each part of the
+ * bipartition gets its own colour; an edge that breaks bipartiteness gets the
+ * same red the traversal demo uses for a rejected edge.
+ */
+
+:root {
+  --bp-part-a: #00897b;
+  --bp-part-a-fill: #b2dfdb;
+  --bp-part-b: #ef6c00;
+  --bp-part-b-fill: #ffccbc;
+  --bp-region: #cfd8dc;
+}
+
+body[data-md-color-scheme="slate"] {
+  --bp-part-a: #4db6ac;
+  --bp-part-a-fill: #14453f;
+  --bp-part-b: #ffb74d;
+  --bp-part-b-fill: #4a2f16;
+  --bp-region: #46545f;
+}
+
+.bp {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--gt-border);
+  border-radius: 0.5rem;
+  background: var(--gt-bg);
+}
+
+.bp-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The dashed box around each part of the bipartition */
+
+.bp-region {
+  fill: none;
+  stroke: var(--bp-region);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
+
+.bp-region-label {
+  fill: var(--gt-node-text);
+  font-family: var(--md-text-font, sans-serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Edges */
+
+.bp-edge {
+  stroke: var(--gt-edge);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bp-edge.is-conflict {
+  stroke: var(--gt-rejected);
+  stroke-width: 5;
+  stroke-dasharray: 7 6;
+}
+
+/* An edge that is currently in the matching. Ink so it reads on both themes,
+   dashed because an augmenting path pushes this edge out of the matching. */
+
+.bp-edge.is-match {
+  stroke: var(--gt-node-text);
+  stroke-width: 7;
+  stroke-dasharray: 3 9;
+}
+
+/* Vertices */
+
+.bp-node circle {
+  stroke-width: 3.5;
+}
+
+.bp-node text {
+  fill: var(--gt-node-text);
+  font-family: var(--md-text-font, sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.bp-node.is-a circle {
+  fill: var(--bp-part-a-fill);
+  stroke: var(--bp-part-a);
+}
+
+.bp-node.is-b circle {
+  fill: var(--bp-part-b-fill);
+  stroke: var(--bp-part-b);
+}
+
+/* Legend, written as raw HTML in the post; it is the card's caption row */
+
+.bp-legend {
+  display: flex;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
+  margin: 0.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--gt-border);
+  color: var(--gt-log);
+  font-size: 0.8rem;
+}
+
+.bp-swatch {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  vertical-align: -0.1rem;
+}
+
+.bp-swatch.is-a {
+  background: var(--bp-part-a-fill);
+  border: 2px solid var(--bp-part-a);
+}
+
+.bp-swatch.is-b {
+  background: var(--bp-part-b-fill);
+  border: 2px solid var(--bp-part-b);
+}
+
+.bp-swatch.is-edge {
+  width: 1.4rem;
+  height: 0;
+  border-radius: 0;
+  border-top: 3px solid var(--gt-edge);
+}
+
+.bp-swatch.is-match {
+  width: 1.4rem;
+  height: 0;
+  border-radius: 0;
+  border-top: 3px dashed var(--gt-node-text);
+}
+
+.bp-swatch.is-conflict {
+  width: 1.4rem;
+  height: 0;
+  border-radius: 0;
+  border-top: 3px dashed var(--gt-rejected);
+}
+
+/* See the note on the traversal demo: strokes and labels are in viewBox units. */
+@media (max-width: 560px) {
+  .bp-node text,
+  .bp-region-label {
+    font-size: 28px;
+  }
+
+  .bp-node circle {
+    stroke-width: 4;
+  }
+
+  .bp-edge {
+    stroke-width: 6;
+  }
+
+  .bp-edge.is-conflict {
+    stroke-width: 7;
+    stroke-dasharray: 10 9;
+  }
+
+  .bp-edge.is-match {
+    stroke-width: 8;
+    stroke-dasharray: 4 11;
+  }
+
+  .bp-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1rem;
+  }
+}
