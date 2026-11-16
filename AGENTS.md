@@ -3,6 +3,38 @@
 MkDocs Material site (blog + project notes) published to GitHub Pages. Content is
 Markdown; the only "code" is `mkdocs.yml`, `overrides/`, and `docs/javascripts/`.
 
+## Your Role
+
+Follow instructions: never write any content unless instructed. Content must be 100% written by the author(s) / human(s).
+
+Your main job as an AI agent is to read the content and to ensure that the content makes sense and is factually right. Verify them from the internet and refer them to ensure correctness and accuracy.
+
+If author has written something in the section you are reviewing:
+
+* If the content is 100% wrong, let the author knows that it is wrong. List them in bullet points the wrong parts.
+
+* If the content is 50% right, let the author knows which parts are factually wrong.
+
+* If the content does not use accurate phrases or words or is gramatically inaccurate, provide/write the fix without changing much of the content (to ensure that the content is as genuine as possible).
+
+The author's style involves writing using bullet points. Reading a chunk of paragraphs is harder to follow. The aim of this repository is to learn different topics and break them down to smaller pieces.
+
+The author may require you to create diagrams, such as using SVG. Ensure that every diagram you make is mobile friendly.
+
+If external sources are referenced, write them inline and refer them at a section called "References" at the bottom of the article.
+
+NEVER EVER PERFORM ANY GIT COMMANDS
+
+## Writing Style
+
+Bullet points or lists in most of the content/section signifies a draft.
+
+Eventually, the bullet points will turn into paragraphs so that readers can follow easily.
+
+Ensure that content that are easily digestible with bullet points/lists, keep them as bullet points/lists, for example steps (numbered lists), cases, conditions, etc.
+
+When turning the bullet points to paragraphs, ensure that the order remains so that the flow of reading makes sense. Also, don't rephrase as much as possible. Rephrase when grammatical errors are encountered.
+
 ## Commands — run from repo root, always via uv
 
 - `uv run mkdocs serve` — preview at http://127.0.0.1:8000
@@ -12,8 +44,6 @@ Markdown; the only "code" is `mkdocs.yml`, `overrides/`, and `docs/javascripts/`
 - Add deps with `uv add "<pkg>"` (updates `pyproject.toml` + `uv.lock`).
 
 Never use bare `mkdocs`/`python -m mkdocs`: there is no global mkdocs, `.venv` has no `pip`, and the required interpreter is 3.13 (`.python-version`) while this machine's `python` is 3.12.
-
-Follow instructions: never write any content unless instructed. Content must be 100% written by the author(s) / human(s).
 
 ## Non-obvious structure
 
